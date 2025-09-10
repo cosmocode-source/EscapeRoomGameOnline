@@ -1,0 +1,255 @@
+/* Import Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Orbitron:wght@700&display=swap');
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* --- Keyframes for Animations --- */
+@keyframes text-flicker-subtle {
+    0%, 100% { text-shadow: 0 0 2px rgba(204, 255, 246, 0.4), 0 0 5px rgba(115, 255, 225, 0.3); }
+    50% { text-shadow: 0 0 3px rgba(204, 255, 246, 0.6), 0 0 8px rgba(115, 255, 225, 0.4); }
+}
+
+@keyframes background-pan {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+@keyframes blindingLight {
+    0% { background-color: #030712; }
+    50% { background-color: #fff; }
+    100% { background-color: #030712; }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes open-vault-left {
+    from { transform: translateX(0); }
+    to { transform: translateX(-100%); }
+}
+
+@keyframes open-vault-right {
+    from { transform: translateX(0); }
+    to { transform: translateX(100%); }
+}
+
+@keyframes scroll-credits {
+    from { top: 100%; }
+    to { top: -120%; } /* Adjusted for longer credit roll */
+}
+
+
+/* --- Main Body and Background --- */
+body {
+    background-color: #030712;
+    background-image: url('cosmic-background.png');
+    background-size: cover;
+    background-attachment: fixed;
+    animation: background-pan 120s linear infinite;
+    color: #94a3b8;
+    font-family: 'Inter', sans-serif;
+    font-size: 1rem;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden; /* Hide scrollbars from credits animation */
+}
+
+/* --- Vault Door Animation --- */
+#vault-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 100;
+}
+
+.vault-door {
+    position: absolute;
+    top: 0;
+    width: 50.5%; /* Slight overlap to prevent gap */
+    height: 100%;
+    background-color: #0a0e1a;
+    background-image: url('https://www.transparenttextures.com/patterns/metal-plate.png');
+    border-left: 2px solid #38bdf8;
+    border-right: 2px solid #38bdf8;
+}
+
+#vault-door-left { left: 0; }
+#vault-door-right { right: 0; }
+
+#vault-overlay.open #vault-door-left {
+    animation: open-vault-left 2s forwards ease-in-out;
+}
+
+#vault-overlay.open #vault-door-right {
+    animation: open-vault-right 2s forwards ease-in-out;
+}
+
+
+/* --- Game Container & Layout --- */
+#game-container {
+    width: 95%;
+    max-width: 900px;
+    border: 1px solid rgba(56, 189, 248, 0.2);
+    padding: 25px 30px;
+    background: radial-gradient(circle at top, rgba(17, 24, 39, 0.95), rgba(3, 7, 18, 0.95));
+    backdrop-filter: blur(10px);
+    border-radius: 12px;
+    box-shadow: 0 0 40px rgba(14, 165, 233, 0.1), 0 0 10px rgba(0,0,0,0.5);
+    position: relative;
+    z-index: 1;
+}
+
+#header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(56, 189, 248, 0.15);
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+}
+
+.header-icon {
+    width: 45px;
+    height: 45px;
+    opacity: 0.5;
+    margin-right: 15px;
+}
+
+.title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.8em;
+    font-weight: 700;
+    text-align: center;
+    margin: 0;
+    flex-grow: 1;
+    color: #f0f9ff;
+    animation: text-flicker-subtle 6s infinite;
+    letter-spacing: 2px;
+}
+
+#timer {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.2em;
+    font-weight: bold;
+    color: #f87171;
+    text-shadow: 0 0 8px rgba(239, 68, 68, 0.7);
+    white-space: nowrap;
+    background-color: rgba(239, 68, 68, 0.1);
+    padding: 5px 10px;
+    border-radius: 6px;
+    border: 1px solid rgba(239, 68, 68, 0.2);
+}
+
+/* --- Output and Input Areas --- */
+#game-output {
+    height: 60vh;
+    overflow-y: auto;
+    margin-bottom: 20px;
+    line-height: 1.6;
+    padding-right: 15px;
+    word-wrap: break-word;
+}
+
+#game-output p, #game-output div {
+    margin: 10px 0;
+    white-space: pre-wrap;
+    animation: fadeIn 0.5s ease-out;
+}
+
+#input-area {
+    display: flex;
+    align-items: center;
+    border-top: 1px solid rgba(56, 189, 248, 0.15);
+    padding-top: 20px;
+}
+
+.hidden { display: none !important; }
+
+.prompt {
+    margin-right: 10px;
+    font-weight: bold;
+    font-size: 1.2rem;
+    color: #38bdf8;
+}
+
+#game-input {
+    background-color: rgba(14, 165, 233, 0.05);
+    border: 1px solid rgba(14, 165, 233, 0.2);
+    border-radius: 6px;
+    color: #e0f2fe;
+    font-family: 'Inter', sans-serif;
+    font-size: 1rem;
+    width: 100%;
+    padding: 10px;
+    transition: all 0.2s ease-in-out;
+}
+
+#game-input:focus {
+    outline: none;
+    background-color: rgba(14, 165, 233, 0.1);
+    border-color: rgba(56, 189, 248, 0.5);
+    box-shadow: 0 0 15px rgba(56, 189, 248, 0.2);
+}
+
+/* --- Clickable Choice Links --- */
+.choices-container { margin-top: 15px; }
+
+.choice-link {
+    display: block;
+    text-decoration: none;
+    color: #cbd5e1;
+    background-color: rgba(51, 65, 85, 0.4);
+    padding: 12px 15px;
+    border: 1px solid rgba(51, 65, 85, 0.7);
+    border-left: 3px solid #38bdf8;
+    margin: 8px 0;
+    cursor: pointer;
+    border-radius: 6px;
+    transition: all 0.2s ease-in-out;
+}
+
+.choice-link::before { content: '> '; font-weight: bold; color: #38bdf8; }
+
+.choice-link:hover {
+    background-color: rgba(56, 189, 248, 0.15);
+    color: #f0f9ff;
+    border-color: rgba(56, 189, 248, 0.4);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 20px rgba(14, 165, 233, 0.1);
+}
+
+/* --- Credits Animation --- */
+#credits-container {
+    position: fixed; /* Changed to fixed for better layering */
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80%;
+    max-width: 600px;
+    text-align: center;
+    color: #e0f2fe;
+    animation: scroll-credits 35s linear forwards;
+    z-index: 200;
+}
+
+#credits-container h2 { font-family: 'Orbitron', sans-serif; font-size: 2em; margin-bottom: 20px; }
+#credits-container p { margin-bottom: 10px; font-size: 1.1em; }
+
+/* --- Custom Scrollbar --- */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(56, 189, 248, 0.3); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(56, 189, 248, 0.5); }
+

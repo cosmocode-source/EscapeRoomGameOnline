@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Vault of Echoes</title>
+    <link rel="icon" type="image/jpeg" href="title-icon.jpeg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Orbitron:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Vault Door Animation Overlay -->
+    <div id="vault-overlay" class="hidden">
+        <div id="vault-door-left" class="vault-door"></div>
+        <div id="vault-door-right" class="vault-door"></div>
+    </div>
+
+    <div id="game-container">
+        <div id="header">
+            <img src="vault-icon.png" alt="Vault Icon" class="header-icon">
+            <h1 class="title">THE VAULT OF ECHOES</h1>
+            <div id="timer">Time Left: 00:00</div>
+        </div>
+        <div id="game-output"></div>
+        <div id="input-area" class="hidden">
+            <span class="prompt">></span>
+            <input type="text" id="game-input" autocomplete="off">
+        </div>
+    </div>
+    <script src="game.js"></script>
+</body>
+</html>
+
