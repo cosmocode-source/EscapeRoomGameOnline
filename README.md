@@ -29,4 +29,4 @@ Styling & Animation: CSS3 (including Flexbox, Keyframe Animations, and Google Fo
 
 The game is built without any external frameworks, focusing on clean, fundamental web development practices.
 
-THe game was built with the help of ChatGPT and geminibecuase I still in the learning phase of tool in HTML . Although I got to learn a lot about different toolls that we can use.
+The game was built with the help of ChatGPT and geminibecuase I still in the learning phase of tool in HTML . Although I got to learn a lot about different toolls that we can use.
